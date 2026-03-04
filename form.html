@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet"href="css.css">
+<meta charset="UTF-8" />
+  <title>Auth Forms with Animation and Message Box</title>
+  <style>
+    .container {
+      background: #fff;
+      border-radius: 15px;
+      padding: 40px;
+      width: 360px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .form {
+      display: none;
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    .form.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #45a049;
+    }
+
+    .toggle-link {
+      text-align: center;
+      display: block;
+      margin-top: 10px;
+      font-size: 14px;
+      color: #007BFF;
+      cursor: pointer;
+    }
+
+    .toggle-link:hover {
+      text-decoration: underline;
+    }
+
+    .logout-section {
+      display: none;
+      text-align: center;
+    }
+
+    .logout-section.active {
+      display: block;
+      animation: fadeIn 0.4s ease-in-out forwards;
+    }
+  </style>
+  
+</head>
+<body>
+<header>
+    <div class="logo">
+      <img src="logo.png" alt="Sterling Logo">
+      </div>
+    <nav>
+      <a href="indtex.html">Home</a>
+      <a href="info.html">Information</a>
+      <a href="photos.html">Photos</a>
+      <a href="vedio.html">Video</a>
+      <a href="about us.html">About Us</a>
+      <a href="reviwes.html">Reviews</a>
+      <a href="#">Login/Signup</a>
+      <a href="booking.html">Booking</a>
+    </nav>
+  </header>
+<center>
+<div class="container">
+  <!-- Login Form -->
+  <div id="login-form" class="form active">
+    <h2>Login</h2>
+    <input type="text" placeholder="Username" id="login-username" />
+    <input type="password" placeholder="Password" id="login-password" />
+    <button onclick="handleLogin()">Login</button>
+    <span class="toggle-link" onclick="switchForm('signup')">Don't have an account? Sign up</span>
+    <span class="toggle-link" onclick="switchForm('forgot')">Forgot Password?</span>
+  </div>
+
+  <!-- Signup Form -->
+  <div id="signup-form" class="form">
+    <h2>Signup</h2>
+    <input type="text" placeholder="Username" id="signup-username" />
+    <input type="email" placeholder="Email" id="signup-email" />
+    <input type="password" placeholder="Password" id="signup-password" />
+    <button onclick="handleSignup()">Sign Up</button>
+    <span class="toggle-link" onclick="switchForm('login')">Already have an account? Login</span>
+  </div>
+
+  <!-- Forgot Password Form -->
+  <div id="forgot-form" class="form">
+    <h2>Forgot Password</h2>
+    <input type="email" placeholder="Enter your email" id="forgot-email" />
+    <button onclick="handleForgot()">Send Reset Link</button>
+    <span class="toggle-link" onclick="switchForm('login')">Back to Login</span>
+  </div>
+
+  <!-- Logout Message -->
+  <div id="logout-section" class="logout-section">
+    <h2>Welcome, User!</h2>
+    <button onclick="handleLogout()">Logout</button>
+  </div>
+</div>
+
+<script>
+  function switchForm(form) {
+    document.querySelectorAll('.form').forEach(f => f.classList.remove('active'));
+    document.getElementById(`${form}-form`).classList.add('active');
+    document.getElementById('logout-section').classList.remove('active');
+  }
+
+  function handleLogin() {
+    const username = document.getElementById("login-username").value;
+    const password = document.getElementById("login-password").value;
+    if (username === "" || password === "") {
+      alert("Please enter both username and password.");
+    } else {
+      alert("Login successful!");
+      document.querySelectorAll('.form').forEach(f => f.classList.remove('active'));
+      document.getElementById("logout-section").classList.add("active");
+    }
+  }
+
+  function handleSignup() {
+    const username = document.getElementById("signup-username").value;
+    const email = document.getElementById("signup-email").value;
+    const password = document.getElementById("signup-password").value;
+    if (username === "" || email === "" || password === "") {
+      alert("All fields are required.");
+    } else {
+      alert("Signup successful! You can now log in.");
+      switchForm('login');
+    }
+  }
+
+  function handleForgot() {
+    const email = document.getElementById("forgot-email").value;
+    if (email === "") {
+      alert("Please enter your email.");
+    } else {
+      alert("Password reset link sent to your email.");
+      switchForm('login');
+    }
+  }
+
+  function handleLogout() {
+    alert("You have been logged out.");
+    switchForm('login');
+  }
+</script>
+
+</body>
+</html>
